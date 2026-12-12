@@ -1,0 +1,8 @@
+{
+  "scope": "在已建立的 NATS 会话发送 PUB，按字节数限定载荷。成功表示写入完成，不表示代理持久化。未实现订阅重连。",
+  "domain": "载荷 0 至 15 字节及 8 种预算。",
+  "mutant": [
+    "    if subject.len == 0 || data.len > limit || starts_with(subject, \".\") || ends_with(subject, \".\") || find(subject, \"..\") >= 0 { return false; }",
+    "    if subject.len == 0 || data.len >= limit || starts_with(subject, \".\") || ends_with(subject, \".\") || find(subject, \"..\") >= 0 { return false; }"
+  ]
+}
