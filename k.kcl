@@ -1,6 +1,6 @@
 package {
     name = "messaging_nats"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0562 K 轻量消息总线 (网络服务 / 消息系统)"
