@@ -8,6 +8,6 @@ fn encode(subject: const u8[:], data: const u8[:], limit: i64, out: u8[>..]&) ->
     for c in subject { if c <= 32 || c > 126 || c == '*' || c == '>' { return false; } }
     format(out, "PUB ", subject, " ", data.len, "\r\n", data, "\r\n"); return true;
 }
-fn publish_event(sock: i64, subject: const u8[:], data: const u8[:], limit: i64) -> bool {
+inline fn publish_event(sock: i64, subject: const u8[:], data: const u8[:], limit: i64) -> bool {
     var b: u8[>..] = []; return encode(subject, data, limit, b) && net::write(sock, b) == b.len;
 }
